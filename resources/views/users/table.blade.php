@@ -15,17 +15,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="align-middle">
                         @foreach ($users as $item)
+                        <tr class="align-middle">
                             <td>{{$item->id}}</td>
                             <td>{{$item->email}}</td>
                             <td>{{$item->name}}</td>
                             <td>
                             <a class="btn btn-warning mr-2" href="{{ url('/user/'.$item->id.'/edit') }}">Edit</a>
-                            <button class="btn btn-danger ml-2" type="button">Del</button>
+                            <form action="{{ route('user.destroy',$item->id) }}" method="post">
+                                @csrf
+                                @method('delete')
+                                <button class="btn btn-danger ml-2" type="submit">Del</button>
+                            </form>
                             </td>
+                        </tr>
                         @endforeach
-                    </tr>
 
                 </tbody>
             </table>

@@ -72,6 +72,8 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $delete_data = User::find($id);
+        $delete_data->delete();
+         return redirect('/');
     }
 }
