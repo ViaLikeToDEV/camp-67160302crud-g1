@@ -6,11 +6,12 @@
             <div class="card card-warning card-outline mb-4">
                 <!--begin::Header-->
                 <div class="card-header">
-                    <div class="card-title">Add User</div>
+                    <div class="card-title">Add User welcome: {{ Auth::user()->name }}</div>
                 </div>
                 <!--end::Header-->
                 <!--begin::Form-->
-                <form>
+                <form action="{{ url('/register') }}" method="post">
+                    @csrf
                     <!--begin::Body-->
                     <div class="card-body">
                         <div class="row mb-3">

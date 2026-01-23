@@ -16,13 +16,15 @@
                 </thead>
                 <tbody>
                     <tr class="align-middle">
-                        <td>1.</td>
-                        <td>Username</td>
-                        <td>Name</td>
-                        <td>
-                            <a class="btn btn-warning mr-2" href="#">Edit</a>
+                        @foreach ($users as $item)
+                            <td>{{$item->id}}</td>
+                            <td>{{$item->email}}</td>
+                            <td>{{$item->name}}</td>
+                            <td>
+                            <a class="btn btn-warning mr-2" href="{{ url('/user/'.$item->id.'/edit') }}">Edit</a>
                             <button class="btn btn-danger ml-2" type="button">Del</button>
-                        </td>
+                            </td>
+                        @endforeach
                     </tr>
 
                 </tbody>

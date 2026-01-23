@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -11,7 +12,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        //
+        $data['users'] = User::all();
+        return view('users.index', $data);
     }
 
     /**
@@ -43,7 +45,10 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $edit['target_data'] = User::find($id);
+        $edit['users'] = User::all();
+
+        return view('users.edit', $edit);
     }
 
     /**
@@ -51,7 +56,15 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $update_data = User::find($id);
+        $update_data->name = $request->input('name');
+        $update_data->email = $request->input('email');
+        if ($request->filled('password')){
+            $update_data->password = $request->input('password');
+        }
+        $update_data->save();
+
+        return redirect('/');
     }
 
     /**
